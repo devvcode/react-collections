@@ -17,46 +17,31 @@ import {
 const appDirectory = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const clientDirectory = resolve(appDirectory, "build/client");
 const outputDirectory = resolve(appDirectory, "dist");
-const basePath = (process.env.APP_BASE_PATH || "/").replace(/\/+$/, "") || "/";
-const baseSegments = basePath.split("/").filter(Boolean);
-const prerenderDirectory = baseSegments.length
-  ? resolve(clientDirectory, ...baseSegments)
-  : clientDirectory;
 
 if (!existsSync(clientDirectory)) {
   throw new Error("React Router did not create build/client. Static export stopped.");
 }
 
-if (!existsSync(prerenderDirectory)) {
+const rootHtml = resolve(clientDirectory, "index.html");
+if (!existsSync(rootHtml)) {
   throw new Error(
-    "Expected prerendered route directory was not found: " + prerenderDirectory +
-    ". Check the React Router basename and static prerender configuration."
+    "React Router did not prerender the homepage at build/client/index.html. " +
+    "Check react-router.config.js and the prerender route list."
   );
 }
 
 rmSync(outputDirectory, { recursive: true, force: true });
 mkdirSync(outputDirectory, { recursive: true });
 
-// React Router nests prerendered files under the configured basename. Flatten
-// that directory because the parent monorepo copies dist/ into dist/serene-journal/.
+// React Router writes prerendered paths directly under build/client, even when
+// the app has a basename. The Vite base path already points browser assets at
+// /serene-journal/, and the monorepo later copies this dist folder to that URL.
 for (const entry of readdirSync(clientDirectory, { withFileTypes: true })) {
-  if (baseSegments.length && entry.name === baseSegments[0]) continue;
-
   cpSync(
     resolve(clientDirectory, entry.name),
     resolve(outputDirectory, entry.name),
     { recursive: true }
   );
-}
-
-if (baseSegments.length) {
-  for (const entry of readdirSync(prerenderDirectory, { withFileTypes: true })) {
-    cpSync(
-      resolve(prerenderDirectory, entry.name),
-      resolve(outputDirectory, entry.name),
-      { recursive: true }
-    );
-  }
 }
 
 
