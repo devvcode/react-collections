@@ -59,6 +59,15 @@ if (baseSegments.length) {
   }
 }
 
+
+// React Router creates a dedicated SPA fallback when "/" is prerendered with
+// ssr:false. Publish it as Vercel's static 404 document so unknown paths still
+// hydrate the app and render the route-level not-found screen.
+const spaFallback = resolve(outputDirectory, "__spa-fallback.html");
+if (existsSync(spaFallback)) {
+  cpSync(spaFallback, resolve(outputDirectory, "404.html"));
+}
+
 function categorySlug(category) {
   return category
     .toLowerCase()
@@ -151,6 +160,14 @@ function walk(directory, relative = "") {
   }
 }
 walk(outputDirectory);
+
+const expectedPageCount = 2 + CATEGORIES.length + allPosts.length;
+if (prerenderedHtml.length !== expectedPageCount) {
+  throw new Error(
+    "Expected " + expectedPageCount + " prerendered HTML pages but found " +
+    prerenderedHtml.length + ". Check the prerender route list and basename export."
+  );
+}
 
 console.log("Static export ready: " + outputDirectory);
 console.log("Pre-rendered HTML documents: " + prerenderedHtml.length);
