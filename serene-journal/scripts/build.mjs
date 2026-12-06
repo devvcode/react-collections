@@ -20,13 +20,18 @@ function runStage(command, args, stageName) {
   console.log("[Serene build] Command: " + command + " " + args.join(" "));
   console.log("[Serene build] Working directory: " + projectDirectory);
 
+  const childEnv = {
+    ...process.env,
+    FORCE_COLOR: "0"
+  };
+
+  // Do not force Vite's DEBUG namespace: it dumps large internal config
+  // objects to stderr and obscures the actual build error in hosted logs.
+  delete childEnv.DEBUG;
+
   const result = spawnSync(command, args, {
     cwd: projectDirectory,
-    env: {
-      ...process.env,
-      FORCE_COLOR: "0",
-      DEBUG: process.env.DEBUG || "vite:*"
-    },
+    env: childEnv,
     encoding: "utf8",
     maxBuffer: 32 * 1024 * 1024,
     stdio: ["inherit", "pipe", "pipe"],
@@ -56,10 +61,12 @@ function runStage(command, args, stageName) {
   console.log("[Serene build] Completed: " + stageName);
 }
 
+// Use React Router's default log level. Normal build output includes errors
+// without dumping the full Vite configuration object.
 runStage(
   "react-router",
-  ["build", "--logLevel", "debug"],
-  "React Router client build and static prerender (captured debug output)"
+  ["build"],
+  "React Router client build and static prerender"
 );
 runStage(process.execPath, [exportScript], "Static export into the workspace dist folder");
 
