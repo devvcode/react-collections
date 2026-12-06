@@ -31,6 +31,12 @@ export function links() {
     { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
     { rel: "preconnect", href: "https://images.unsplash.com" },
     {
+      rel: "alternate",
+      type: "application/rss+xml",
+      title: "Serene RSS Feed",
+      href: import.meta.env.BASE_URL + "feed.xml"
+    },
+    {
       rel: "stylesheet",
       href: "https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap"
     }
