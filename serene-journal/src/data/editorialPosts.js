@@ -8,14 +8,17 @@ export const CATEGORIES = [
 ];
 
 export const FEATURED_STORY = {
-  eyebrow: "PLAN  |  STYLE  |  INSPIRE",
+  id: "simple-things-beautiful-days",
+  slug: "simple-things-beautiful-days",
+  category: "Lifestyle",
   title: "Simple Things\nMake Beautiful Days",
   excerpt: "Ideas and inspiration for a life well-lived. Find beauty in everyday and make it yours.",
+  eyebrow: "PLAN  |  STYLE  |  INSPIRE",
+  date: "MAY 22, 2024",
+  publishedAt: "2024-05-22",
+  readTime: "4 min read",
   image:
     "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=2200&q=88",
-  category: "Lifestyle",
-  date: "MAY 22, 2024",
-  readTime: "4 min read",
   body:
     "A beautiful life is rarely made up of grand gestures. It is found in the first quiet sip of coffee, a room filled with morning light, a note written just for yourself and the people who make an ordinary day feel special. This is a little invitation to slow down, notice what is already here and make space for more of what feels good."
 };
@@ -23,10 +26,12 @@ export const FEATURED_STORY = {
 export const EDITORIAL_POSTS = [
   {
     id: "santorini-days",
+    slug: "santorini-days",
     category: "Travel",
     title: "My Perfect Day in Santorini",
     excerpt: "A guide to the most beautiful spots, hidden gems and peaceful moments.",
     date: "MAY 20, 2024",
+    publishedAt: "2024-05-20",
     readTime: "6 min read",
     image:
       "https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1000&q=85",
@@ -35,10 +40,12 @@ export const EDITORIAL_POSTS = [
   },
   {
     id: "morning-mindset",
+    slug: "morning-mindset",
     category: "Lifestyle",
     title: "Morning Routine for a Positive Mindset",
     excerpt: "Simple habits that help me start the day with clarity, gratitude and calm.",
     date: "MAY 18, 2024",
+    publishedAt: "2024-05-18",
     readTime: "5 min read",
     image:
       "https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1000&q=85",
@@ -47,10 +54,12 @@ export const EDITORIAL_POSTS = [
   },
   {
     id: "easy-lunch-ideas",
+    slug: "easy-lunch-ideas",
     category: "Recipes",
     title: "Healthy & Easy Lunch Ideas",
     excerpt: "Nourishing recipes that are quick, delicious and perfect for busy days.",
     date: "MAY 15, 2024",
+    publishedAt: "2024-05-15",
     readTime: "4 min read",
     image:
       "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1000&q=85",
@@ -59,10 +68,12 @@ export const EDITORIAL_POSTS = [
   },
   {
     id: "everyday-style",
+    slug: "everyday-style",
     category: "Fashion",
     title: "The Art of Everyday Dressing",
     excerpt: "A few thoughtful pieces, soft textures and outfits that feel like you.",
     date: "MAY 12, 2024",
+    publishedAt: "2024-05-12",
     readTime: "5 min read",
     image:
       "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1000&q=85",
@@ -71,10 +82,12 @@ export const EDITORIAL_POSTS = [
   },
   {
     id: "softer-mornings",
+    slug: "softer-mornings",
     category: "Wellness",
     title: "A Softer Start to Every Morning",
     excerpt: "Small ways to make more room for rest, movement and a little breathing space.",
     date: "MAY 09, 2024",
+    publishedAt: "2024-05-09",
     readTime: "3 min read",
     image:
       "https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1000&q=85",
@@ -83,10 +96,12 @@ export const EDITORIAL_POSTS = [
   },
   {
     id: "calm-corner",
+    slug: "calm-corner",
     category: "Home Decor",
     title: "A Calm Corner to Call Your Own",
     excerpt: "Create a cosy little space with natural textures, favourite books and flowers.",
     date: "MAY 06, 2024",
+    publishedAt: "2024-05-06",
     readTime: "4 min read",
     image:
       "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=85",
@@ -95,10 +110,12 @@ export const EDITORIAL_POSTS = [
   },
   {
     id: "slow-travel",
+    slug: "slow-travel",
     category: "Travel",
     title: "The Little Streets Worth Getting Lost In",
     excerpt: "Why the most memorable travel moments rarely appear in a guidebook.",
     date: "MAY 02, 2024",
+    publishedAt: "2024-05-02",
     readTime: "7 min read",
     image:
       "https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=1000&q=85",
@@ -107,10 +124,12 @@ export const EDITORIAL_POSTS = [
   },
   {
     id: "sunshine-bowl",
+    slug: "sunshine-bowl",
     category: "Recipes",
     title: "A Bowl Full of Sunshine",
     excerpt: "A fresh, colourful favourite for days when you want something simple.",
     date: "APRIL 28, 2024",
+    publishedAt: "2024-04-28",
     readTime: "4 min read",
     image:
       "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1000&q=85",
@@ -119,10 +138,12 @@ export const EDITORIAL_POSTS = [
   },
   {
     id: "slow-sunday",
+    slug: "slow-sunday",
     category: "Lifestyle",
     title: "Notes from a Slower Sunday",
     excerpt: "A little inspiration for making the weekend feel restorative again.",
     date: "APRIL 24, 2024",
+    publishedAt: "2024-04-24",
     readTime: "3 min read",
     image:
       "https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1000&q=85",

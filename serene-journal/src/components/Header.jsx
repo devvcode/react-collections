@@ -1,10 +1,9 @@
 import { useState } from "react";
 import { ChevronDown, Menu, Search, X } from "lucide-react";
+import { Link } from "react-router";
 import { CATEGORIES } from "../data/editorialPosts.js";
+import { slugifyCategory } from "./CategorySidebar.jsx";
 
-// Lucide contains interface icons, not social-network brand marks.
-// Keep these tiny brand-style marks local so the build does not depend on
-// exports that are not present in lucide-react.
 function SocialMark({ name }) {
   if (name === "Instagram") {
     return (
@@ -44,20 +43,16 @@ const socialLinks = [
 
 export default function Header({
   activeCategory,
-  onCategoryChange,
   searchQuery,
-  onSearchChange,
-  onAboutClick
+  onSearchChange
 }) {
   const [categoryMenuOpen, setCategoryMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  function selectCategory(category) {
-    onCategoryChange(category);
+  function closeMenus() {
     setCategoryMenuOpen(false);
     setMobileMenuOpen(false);
-    document.getElementById("latest")?.scrollIntoView({ behavior: "smooth" });
   }
 
   function clearSearch() {
@@ -70,8 +65,8 @@ export default function Header({
       <div className="topbar">
         <div className="topbar-inner">
           <div className="top-links">
-            <a href="#home" onClick={() => onCategoryChange("All")}>Home</a>
-            <button type="button" onClick={onAboutClick}>About</button>
+            <Link to="/" onClick={closeMenus}>Home</Link>
+            <Link to="/#about" onClick={closeMenus}>About</Link>
             <div className="top-category-wrap">
               <button
                 type="button"
@@ -83,11 +78,15 @@ export default function Header({
               </button>
               {categoryMenuOpen && (
                 <div className="category-dropdown">
-                  <button type="button" onClick={() => selectCategory("All")}>All stories</button>
+                  <Link to="/blog/" onClick={closeMenus}>All stories</Link>
                   {CATEGORIES.map((category) => (
-                    <button type="button" key={category} onClick={() => selectCategory(category)}>
+                    <Link
+                      to={"/category/" + slugifyCategory(category) + "/"}
+                      key={category}
+                      onClick={closeMenus}
+                    >
                       {category}
-                    </button>
+                    </Link>
                   ))}
                 </div>
               )}
@@ -119,24 +118,13 @@ export default function Header({
           <button
             type="button"
             className="mobile-menu-toggle"
-            aria-label="Toggle navigation"
+            aria-label="Toggle category navigation"
             aria-expanded={mobileMenuOpen}
             onClick={() => setMobileMenuOpen((open) => !open)}
           >
             {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
-
-        {categoryMenuOpen && (
-          <div className="mobile-category-panel">
-            <button type="button" onClick={() => selectCategory("All")}>All stories</button>
-            {CATEGORIES.map((category) => (
-              <button type="button" key={category} onClick={() => selectCategory(category)}>
-                {category}
-              </button>
-            ))}
-          </div>
-        )}
 
         {searchOpen && (
           <div className="search-panel">
@@ -160,7 +148,7 @@ export default function Header({
       </div>
 
       <div className="brand-area">
-        <a className="brand-lockup" href="#home" aria-label="Serene home">
+        <Link className="brand-lockup" to="/" aria-label="Serene home" onClick={closeMenus}>
           <span className="brand-script">Serene</span>
           <span className="brand-sprig" aria-hidden="true">
             <svg viewBox="0 0 66 58" role="presentation">
@@ -172,19 +160,19 @@ export default function Header({
             </svg>
           </span>
           <span className="brand-subtitle">Beautiful life &amp; style blog</span>
-        </a>
+        </Link>
       </div>
 
       <nav className={mobileMenuOpen ? "category-nav mobile-open" : "category-nav"} aria-label="Blog categories">
         {CATEGORIES.map((category) => (
-          <button
-            type="button"
+          <Link
+            to={"/category/" + slugifyCategory(category) + "/"}
             key={category}
             className={activeCategory === category ? "selected" : ""}
-            onClick={() => selectCategory(category)}
+            onClick={closeMenus}
           >
             {category}
-          </button>
+          </Link>
         ))}
       </nav>
     </header>

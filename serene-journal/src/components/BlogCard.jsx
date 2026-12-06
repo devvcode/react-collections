@@ -1,24 +1,31 @@
 import { ArrowUpRight } from "lucide-react";
+import { Link } from "react-router";
+import { slugifyCategory } from "./CategorySidebar.jsx";
 
-export default function BlogCard({ post, onOpen }) {
+export default function BlogCard({ post }) {
+  const articlePath = "/blog/" + post.slug + "/";
+
   return (
     <article className="blog-card">
-      <button className="card-image-button" type="button" onClick={() => onOpen(post)} aria-label={"Read " + post.title}>
-        <img src={post.image} alt="" loading="lazy" />
+      <Link className="card-image-button" to={articlePath} aria-label={"Read " + post.title}>
+        <img src={post.image} alt={post.imageAlt || post.title} loading="lazy" />
         <span className="image-arrow"><ArrowUpRight size={17} strokeWidth={1.5} /></span>
-      </button>
+      </Link>
       <div className="card-content">
-        <button className="category-tag" type="button" onClick={() => onOpen(post)}>
+        <Link
+          className="category-tag"
+          to={"/category/" + slugifyCategory(post.category) + "/"}
+        >
           {post.category}
-        </button>
-        <button className="card-title-button" type="button" onClick={() => onOpen(post)}>
+        </Link>
+        <Link className="card-title-button" to={articlePath}>
           <h3>{post.title}</h3>
-        </button>
+        </Link>
         <p className="card-excerpt">{post.excerpt}</p>
         <div className="card-meta">
-          <span>{post.date}</span>
+          <time dateTime={post.publishedAt}>{post.date}</time>
           <i aria-hidden="true" />
-          <button type="button" onClick={() => onOpen(post)}>Read more</button>
+          <Link to={articlePath}>Read more</Link>
         </div>
       </div>
     </article>

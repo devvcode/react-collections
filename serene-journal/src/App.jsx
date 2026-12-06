@@ -1,55 +1,24 @@
-import { useEffect, useMemo, useState } from "react";
-import {
-  ArrowRight,
-  ChevronRight,
-  Heart,
-  HeartPulse,
-  House,
-  Leaf,
-  Plane,
-  Shirt,
-  Utensils
-} from "lucide-react";
-import Header from "./components/Header.jsx";
+import { useMemo } from "react";
+import { ArrowRight, Heart } from "lucide-react";
+import { Link, useLoaderData, useOutletContext } from "react-router";
 import BlogCard from "./components/BlogCard.jsx";
-import ArticleDialog from "./components/ArticleDialog.jsx";
+import CategorySidebar from "./components/CategorySidebar.jsx";
 import Newsletter from "./components/Newsletter.jsx";
-import {
-  CATEGORIES,
-  EDITORIAL_POSTS,
-  FEATURED_STORY
-} from "./data/editorialPosts.js";
-import { getBlogPosts, getFallbackPosts } from "./services/postsApi.js";
+import { FEATURED_STORY } from "./data/editorialPosts.js";
+import { getBlogPosts } from "./services/postsApi.js";
+import { createPageMeta } from "./services/seo.js";
 
-const categoryIcons = {
-  Lifestyle: HeartPulse,
-  Travel: Plane,
-  Fashion: Shirt,
-  Wellness: Heart,
-  "Home Decor": House,
-  Recipes: Utensils
-};
+export async function loader() {
+  return { posts: await getBlogPosts() };
+}
 
-function CategoryList({ activeCategory, onSelect }) {
-  return (
-    <div className="category-list">
-      {CATEGORIES.map((category) => {
-        const Icon = categoryIcons[category] || Leaf;
-        return (
-          <button
-            className={activeCategory === category ? "category-list-item active" : "category-list-item"}
-            type="button"
-            key={category}
-            onClick={() => onSelect(category)}
-          >
-            <Icon size={15} strokeWidth={1.5} />
-            <span>{category}</span>
-            <ChevronRight size={14} strokeWidth={1.6} />
-          </button>
-        );
-      })}
-    </div>
-  );
+export function meta() {
+  return createPageMeta({
+    title: "Serene — Beautiful Life & Style Blog",
+    description: "Ideas and inspiration for a life well-lived. Discover simple living, travel, fashion, wellness, home decor and easy recipes.",
+    image: FEATURED_STORY.image,
+    path: ""
+  });
 }
 
 function AboutPanel() {
@@ -78,170 +47,88 @@ function AboutPanel() {
   );
 }
 
-function CategorySidebar({ activeCategory, onSelect }) {
+function EmptyState() {
   return (
-    <aside className="category-sidebar">
-      <h2 className="sidebar-title">Categories</h2>
-      <CategoryList activeCategory={activeCategory} onSelect={onSelect} />
-    </aside>
+    <div className="empty-state">
+      <span className="empty-state-heart">♡</span>
+      <h3>No stories found just yet</h3>
+      <p>Try another search or browse all of our categories.</p>
+      <Link className="text-back-button" to="/blog/">
+        Explore all stories <ArrowRight size={15} />
+      </Link>
+    </div>
   );
 }
 
-function Footer() {
-  return (
-    <footer className="site-footer">
-      <span>© 2024 Serene Blog. All Rights Reserved.</span>
-      <div>
-        <a href="mailto:hello@sereneblog.example?subject=Privacy%20Policy">Privacy policy</a>
-        <a href="mailto:hello@sereneblog.example">Contact</a>
-      </div>
-    </footer>
-  );
-}
-
-export default function App() {
-  const [posts, setPosts] = useState(EDITORIAL_POSTS);
-  const [activeCategory, setActiveCategory] = useState("All");
-  const [searchQuery, setSearchQuery] = useState("");
-  const [selectedPost, setSelectedPost] = useState(null);
-  const [showAll, setShowAll] = useState(false);
-  const [feedState, setFeedState] = useState("loading");
-
-  useEffect(() => {
-    let isMounted = true;
-
-    getBlogPosts()
-      .then((remotePosts) => {
-        if (!isMounted) return;
-        setPosts(remotePosts);
-        setFeedState("live");
-      })
-      .catch(() => {
-        if (!isMounted) return;
-        setPosts(getFallbackPosts());
-        setFeedState("local");
-      });
-
-    return () => {
-      isMounted = false;
-    };
-  }, []);
+export default function HomePage() {
+  const { posts } = useLoaderData();
+  const { searchQuery } = useOutletContext();
 
   const filteredPosts = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
-    return posts.filter((post) => {
-      const matchesCategory =
-        activeCategory === "All" || post.category === activeCategory;
-      const searchable =
-        (post.title + " " + post.excerpt + " " + post.category).toLowerCase();
-      return matchesCategory && (!query || searchable.includes(query));
-    });
-  }, [posts, activeCategory, searchQuery]);
+    if (!query) return posts;
+    return posts.filter((post) =>
+      (post.title + " " + post.excerpt + " " + post.category).toLowerCase().includes(query)
+    );
+  }, [posts, searchQuery]);
 
-  const displayedPosts = showAll ? filteredPosts : filteredPosts.slice(0, 3);
-
-  function changeCategory(category) {
-    setActiveCategory(category);
-    setShowAll(false);
-  }
-
-  function scrollToAbout() {
-    document.getElementById("about")?.scrollIntoView({ behavior: "smooth" });
-  }
-
-  const sectionTitle = searchQuery.trim()
-    ? "Search results"
-    : activeCategory === "All"
-      ? "Latest on the blog"
-      : activeCategory + " stories";
+  const displayedPosts = filteredPosts.slice(0, 3);
 
   return (
-    <div className="app-shell">
-      <Header
-        activeCategory={activeCategory}
-        onCategoryChange={changeCategory}
-        searchQuery={searchQuery}
-        onSearchChange={(value) => {
-          setSearchQuery(value);
-          setShowAll(false);
-        }}
-        onAboutClick={scrollToAbout}
-      />
-
-      <main>
-        <section
-          className="hero"
-          aria-labelledby="hero-title"
-          style={{ "--hero-image": "url(" + FEATURED_STORY.image + ")" }}
-        >
-          <div className="hero-inner">
-            <div className="hero-card">
-              <span className="hero-eyebrow">{FEATURED_STORY.eyebrow}</span>
-              <h1 id="hero-title">
-                {FEATURED_STORY.title.split("\n").map((line) => (
-                  <span key={line}>{line}</span>
-                ))}
-              </h1>
-              <p>{FEATURED_STORY.excerpt}</p>
-              <button className="soft-button" type="button" onClick={() => setSelectedPost(FEATURED_STORY)}>
-                Read more
-              </button>
-            </div>
-          </div>
-        </section>
-
-        <section className="latest-section" id="latest">
-          <div className="section-heading">
-            <h2>{sectionTitle}</h2>
-            <div className="heading-ornament"><span /><Heart size={13} /><span /></div>
-          </div>
-
-          {feedState === "loading" && (
-            <p className="feed-status">Gathering a little inspiration…</p>
-          )}
-
-          {displayedPosts.length ? (
-            <div className="blog-grid">
-              {displayedPosts.map((post) => (
-                <BlogCard key={post.id} post={post} onOpen={setSelectedPost} />
+    <main>
+      <section
+        className="hero"
+        aria-labelledby="hero-title"
+        style={{ "--hero-image": "url(" + FEATURED_STORY.image + ")" }}
+      >
+        <div className="hero-inner">
+          <div className="hero-card">
+            <span className="hero-eyebrow">{FEATURED_STORY.eyebrow}</span>
+            <h1 id="hero-title">
+              {FEATURED_STORY.title.split("\n").map((line) => (
+                <span key={line}>{line}</span>
               ))}
-            </div>
-          ) : (
-            <div className="empty-state">
-              <span className="empty-state-heart">♡</span>
-              <h3>No stories found just yet</h3>
-              <p>Try another search or browse all of our categories.</p>
-              <button className="text-back-button" type="button" onClick={() => {
-                setSearchQuery("");
-                changeCategory("All");
-              }}>
-                Clear filters <ArrowRight size={15} />
-              </button>
-            </div>
-          )}
+            </h1>
+            <p>{FEATURED_STORY.excerpt}</p>
+            <Link className="soft-button" to={"/blog/" + FEATURED_STORY.slug + "/"}>
+              Read more
+            </Link>
+          </div>
+        </div>
+      </section>
 
-          {filteredPosts.length > 3 && (
-            <button className="view-all-button" type="button" onClick={() => setShowAll((value) => !value)}>
-              {showAll ? "Show fewer stories" : "Explore all stories"}
-              <ArrowRight size={15} />
-            </button>
-          )}
-        </section>
+      <section className="latest-section" id="latest">
+        <div className="section-heading">
+          <h2>{searchQuery.trim() ? "Search results" : "Latest on the blog"}</h2>
+          <div className="heading-ornament"><span /><Heart size={13} /><span /></div>
+        </div>
 
-        <section className="lower-content">
-          <AboutPanel />
-          <CategorySidebar activeCategory={activeCategory} onSelect={changeCategory} />
-        </section>
+        {displayedPosts.length ? (
+          <div className="blog-grid">
+            {displayedPosts.map((post) => <BlogCard key={post.slug} post={post} />)}
+          </div>
+        ) : (
+          <EmptyState />
+        )}
 
-        <Newsletter />
-      </main>
+        {filteredPosts.length > 3 && (
+          <Link className="view-all-button" to={"/blog/" + (searchQuery.trim() ? "?q=" + encodeURIComponent(searchQuery.trim()) : "")}>
+            Explore all stories <ArrowRight size={15} />
+          </Link>
+        )}
+        {!searchQuery.trim() && filteredPosts.length <= 3 && (
+          <Link className="view-all-button" to="/blog/">
+            Visit the journal <ArrowRight size={15} />
+          </Link>
+        )}
+      </section>
 
-      <Footer />
-      <ArticleDialog post={selectedPost} onClose={() => setSelectedPost(null)} />
-      <span className="sr-only" aria-live="polite">
-        {feedState === "live" ? "Demo posts loaded from DummyJSON." : ""}
-        {feedState === "local" ? "Showing the local demo stories." : ""}
-      </span>
-    </div>
+      <section className="lower-content">
+        <AboutPanel />
+        <CategorySidebar />
+      </section>
+
+      <Newsletter />
+    </main>
   );
 }
