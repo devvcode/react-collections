@@ -17,26 +17,40 @@ import {
 const appDirectory = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const clientDirectory = resolve(appDirectory, "build/client");
 const outputDirectory = resolve(appDirectory, "dist");
+const basePath = (process.env.APP_BASE_PATH || "/").replace(/\/+$/, "") || "/";
+const baseSegments = basePath.split("/").filter(Boolean);
+const nestedRouteDirectory = baseSegments.length
+  ? resolve(clientDirectory, ...baseSegments)
+  : null;
 
 if (!existsSync(clientDirectory)) {
   throw new Error("React Router did not create build/client. Static export stopped.");
 }
 
-const rootHtml = resolve(clientDirectory, "index.html");
-if (!existsSync(rootHtml)) {
+const hasNestedBasenameOutput =
+  nestedRouteDirectory !== null &&
+  existsSync(resolve(nestedRouteDirectory, "index.html"));
+
+const prerenderDirectory = hasNestedBasenameOutput
+  ? nestedRouteDirectory
+  : clientDirectory;
+
+if (!existsSync(resolve(prerenderDirectory, "index.html"))) {
   throw new Error(
-    "React Router did not prerender the homepage at build/client/index.html. " +
-    "Check react-router.config.js and the prerender route list."
+    "React Router did not prerender the homepage. Checked: " +
+    resolve(prerenderDirectory, "index.html")
   );
 }
 
 rmSync(outputDirectory, { recursive: true, force: true });
 mkdirSync(outputDirectory, { recursive: true });
 
-// React Router writes prerendered paths directly under build/client, even when
-// the app has a basename. The Vite base path already points browser assets at
-// /serene-journal/, and the monorepo later copies this dist folder to that URL.
+// React Router normally writes pages under build/client. Some basename
+// configurations place them under build/client/<basename>. Support both layouts.
+// Vite's base path already prefixes browser assets with /serene-journal/.
 for (const entry of readdirSync(clientDirectory, { withFileTypes: true })) {
+  if (hasNestedBasenameOutput && entry.name === baseSegments[0]) continue;
+
   cpSync(
     resolve(clientDirectory, entry.name),
     resolve(outputDirectory, entry.name),
@@ -44,13 +58,14 @@ for (const entry of readdirSync(clientDirectory, { withFileTypes: true })) {
   );
 }
 
-
-// React Router creates a dedicated SPA fallback when "/" is prerendered with
-// ssr:false. Publish it as Vercel's static 404 document so unknown paths still
-// hydrate the app and render the route-level not-found screen.
-const spaFallback = resolve(outputDirectory, "__spa-fallback.html");
-if (existsSync(spaFallback)) {
-  cpSync(spaFallback, resolve(outputDirectory, "404.html"));
+if (hasNestedBasenameOutput) {
+  for (const entry of readdirSync(prerenderDirectory, { withFileTypes: true })) {
+    cpSync(
+      resolve(prerenderDirectory, entry.name),
+      resolve(outputDirectory, entry.name),
+      { recursive: true }
+    );
+  }
 }
 
 function categorySlug(category) {
