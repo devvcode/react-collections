@@ -1200,7 +1200,7 @@ img {
   .top-links a,
   .top-links > button,
   .top-category {
-    font-size: 8px;
+    font-size: 10px;
     letter-spacing: .8px;
   }
 
@@ -1268,7 +1268,7 @@ img {
   }
 
   .brand-subtitle {
-    font-size: 8px;
+    font-size: 10px;
     letter-spacing: 1.9px;
   }
 
@@ -1300,7 +1300,7 @@ img {
 
   .category-nav button {
     flex: 0 0 auto;
-    font-size: 8px;
+    font-size: 11px;
     letter-spacing: .9px;
   }
 
@@ -1335,7 +1335,7 @@ img {
   }
 
   .hero-eyebrow {
-    font-size: 8px;
+    font-size: 9px;
     letter-spacing: 1.5px;
   }
 
@@ -1448,7 +1448,7 @@ img {
     justify-content: center;
     gap: 9px;
     padding: 12px 0;
-    font-size: 8px;
+    font-size: 10px;
     text-align: center;
   }
 
