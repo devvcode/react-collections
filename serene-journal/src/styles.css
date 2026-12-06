@@ -12,6 +12,11 @@
   --serif: "Cormorant Garamond", Georgia, serif;
   --sans: "DM Sans", Arial, sans-serif;
   --script: "Allura", cursive;
+  /* Shared type scale: 1rem = the browser's 16px default. */
+  --type-caption: 0.75rem;
+  --type-small: 0.8125rem;
+  --type-nav: 0.875rem;
+  --type-body: 1rem;
 }
 
 * {
@@ -105,7 +110,7 @@ img {
   border: 0;
   background: transparent;
   color: #34302e;
-  font-size: 9px;
+  font-size: var(--type-small);
   font-weight: 500;
   letter-spacing: 1.15px;
   line-height: 1;
@@ -150,7 +155,7 @@ img {
   border: 0;
   background: transparent;
   text-align: left;
-  font-size: 10px;
+  font-size: var(--type-small);
   letter-spacing: .65px;
   text-transform: uppercase;
   cursor: pointer;
@@ -318,7 +323,7 @@ img {
 
 .brand-subtitle {
   margin-top: -1px;
-  font-size: 10px;
+  font-size: var(--type-caption);
   font-weight: 500;
   letter-spacing: 2.4px;
   line-height: 1.5;
@@ -342,7 +347,7 @@ img {
   border: 0;
   background: transparent;
   color: #282524;
-  font-size: 10px;
+  font-size: var(--type-nav);
   font-weight: 500;
   letter-spacing: 1.15px;
   text-transform: uppercase;
@@ -467,7 +472,7 @@ img {
   margin: 0;
   color: #201e1d;
   font-family: var(--serif);
-  font-size: 18px;
+  font-size: var(--type-small);
   font-weight: 600;
   letter-spacing: 1.5px;
   line-height: 1.35;
@@ -824,7 +829,7 @@ img {
 }
 
 .category-list-item span {
-  font-size: 10px;
+  font-size: var(--type-nav);
 }
 
 .category-list-item > svg:first-child {
@@ -988,7 +993,7 @@ img {
   justify-content: space-between;
   gap: 20px;
   color: #68615e;
-  font-size: 8px;
+  font-size: var(--type-caption);
   letter-spacing: .55px;
 }
 
@@ -999,7 +1004,7 @@ img {
 
 .site-footer a {
   color: #68615e;
-  font-size: 8px;
+  font-size: var(--type-caption);
   letter-spacing: .8px;
   text-transform: uppercase;
 }
