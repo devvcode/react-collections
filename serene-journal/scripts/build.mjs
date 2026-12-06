@@ -31,7 +31,11 @@ function runStage(command, args, stageName) {
   console.log("[Serene build] Completed: " + stageName);
 }
 
-runStage("react-router", ["build"], "React Router client build and static prerender");
+runStage(
+  "react-router",
+  ["build", "--logLevel", "debug"],
+  "React Router client build and static prerender (debug logging enabled)"
+);
 runStage(process.execPath, [exportScript], "Static export into the workspace dist folder");
 
 console.log("\n[Serene build] All stages completed successfully.");
