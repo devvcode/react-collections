@@ -1,0 +1,30 @@
+{
+  "name": "gallery_app",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0"
+  },
+  "appTestLab": {
+    "displayName": "Noor — Women's Portrait Gallery",
+    "description": "A festive jewel-toned women's portrait gallery featuring emerald green lining, vibrant red/blue/green/yellow styling, Masonry & Bento grid views, and a fullscreen slideshow lightbox.",
+    "category": "GALLERY · REACT",
+    "icon": "🌿",
+    "sortOrder": 50
+  },
+  "dependencies": {
+    "lucide-react": "^1.70.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.2.1",
+    "vite": "^8.3.6"
+  }
+}
