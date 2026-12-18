@@ -4,7 +4,10 @@ import {
   FEATURED_STORY
 } from "./src/data/editorialPosts.js";
 
-const appBasePath = (process.env.APP_BASE_PATH || "/").replace(/\/+$/, "") || "/";
+const rawBasePath = (process.env.APP_BASE_PATH || "/").trim();
+const appBasePath = rawBasePath === "/"
+  ? "/"
+  : "/" + rawBasePath.replace(/^\/+|\/+$/g, "") + "/";
 
 function slugifyCategory(category) {
   return category
